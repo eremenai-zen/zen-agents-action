@@ -88,4 +88,5 @@ runs:
         if [ -n "$MODEL" ] && [ "$MODEL" != "default" ]; then
           MODEL_ARG="--model $MODEL"
         fi
-        ./zencoder --base-path "$BASE_PATH" --agent "$AGENT" $MODEL_ARG --prompt "$PROMPT" --autonomous
+        # exec: the runner signals only this shell on cancel; bash would not pass it on.
+        exec ./zencoder --base-path "$BASE_PATH" --agent "$AGENT" $MODEL_ARG --prompt "$PROMPT" --autonomous
